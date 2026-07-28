@@ -1,4 +1,5 @@
-# HR Training Request
+
+ HR Training Request
 
 Odoo module that lets employees request external training or certifications and
 routes each request through their manager and then through HR.
