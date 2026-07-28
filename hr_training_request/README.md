@@ -21,8 +21,18 @@ password equals their login:
 | `james` | James Patel | Training Manager Approver (Sarah's manager) |
 | `dana`  | Dana Okafor | Training HR Approver     |
 
-Demo also ships one request per stage (draft, submitted, manager approved) so
-the whole workflow can be reviewed without creating anything by hand.
+Demo also ships Priya Raman, an employee outside James' team with no linked
+user, and five requests. The row counts each login lands on are what make the
+three record rules visible:
+
+| Login   | Rows | Why |
+|---------|------|-----|
+| `sarah` | 3    | her own requests only |
+| `james` | 4    | his own request + Sarah's three |
+| `dana`  | 5    | everything, including Priya's |
+
+Sarah's three requests sit in `draft`, `submitted` and `manager_approved`, so
+each role has something to act on straight after install.
 
 ## Security group hierarchy
 

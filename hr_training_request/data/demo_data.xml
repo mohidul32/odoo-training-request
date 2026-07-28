@@ -45,6 +45,15 @@
         <field name="job_title">HR Officer</field>
     </record>
 
+    <!--
+        Outside James' team and with no linked user: their request is what makes
+        the difference between the three record rules visible.
+    -->
+    <record id="employee_training_outsider" model="hr.employee">
+        <field name="name">Priya Raman</field>
+        <field name="job_title">Marketing Specialist</field>
+    </record>
+
     <!-- One request per stage a reviewer needs to act on. -->
     <record id="training_request_draft" model="hr.training.request">
         <field name="employee_id" ref="employee_training_employee"/>
@@ -78,6 +87,29 @@
         <field name="justification">Sarah will run the sprint ceremonies for the new squad.</field>
         <field name="state">manager_approved</field>
         <field name="hr_notes">Salary band eligible for training budget line B.</field>
+    </record>
+
+    <!-- A manager is a requester too: this one is James' own request. -->
+    <record id="training_request_manager_own" model="hr.training.request">
+        <field name="employee_id" ref="employee_training_manager"/>
+        <field name="course_name">Leading Engineering Teams</field>
+        <field name="training_provider">Reforge</field>
+        <field name="start_date" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="end_date" eval="(DateTime.today() + relativedelta(days=63)).strftime('%Y-%m-%d')"/>
+        <field name="cost">900.0</field>
+        <field name="justification">Growing the squad from four to nine engineers this year.</field>
+        <field name="state">draft</field>
+    </record>
+
+    <record id="training_request_outsider" model="hr.training.request">
+        <field name="employee_id" ref="employee_training_outsider"/>
+        <field name="course_name">Content Strategy Fundamentals</field>
+        <field name="training_provider">CXL Institute</field>
+        <field name="start_date" eval="(DateTime.today() + relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="end_date" eval="(DateTime.today() + relativedelta(days=22)).strftime('%Y-%m-%d')"/>
+        <field name="cost">280.0</field>
+        <field name="justification">Owning the campaign calendar from next quarter.</field>
+        <field name="state">submitted</field>
     </record>
 
 </odoo>
