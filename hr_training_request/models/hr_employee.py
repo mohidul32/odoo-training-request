@@ -9,6 +9,10 @@ class HrEmployee(models.Model):
         compute='_compute_training_request_count',
     )
 
+    # depends_context('uid') is required, not cosmetic: the ORM cache is shared
+    # by every environment of a transaction, so without it the value computed
+    # for the first reader would be handed to the next one.
+    @api.depends_context('uid')
     def _compute_training_request_count(self):
         # No sudo(): the count is deliberately computed with the reader's own
         # access rights, so it matches what the smart button will actually open.
