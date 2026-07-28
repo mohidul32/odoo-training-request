@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_training_root"
+              name="Training"
+              sequence="90"
+              groups="hr_training_request.group_training_requester"/>
+
+    <menuitem id="menu_training_requests"
+              name="Requests"
+              parent="menu_training_root"
+              sequence="10"/>
+
+    <menuitem id="menu_training_request_my"
+              name="My Requests"
+              parent="menu_training_requests"
+              action="action_training_request_my"
+              sequence="10"
+              groups="hr_training_request.group_training_requester"/>
+
+    <menuitem id="menu_training_request_team"
+              name="Team Requests"
+              parent="menu_training_requests"
+              action="action_training_request_team"
+              sequence="20"
+              groups="hr_training_request.group_training_manager_approver"/>
+
+    <menuitem id="menu_training_request_all"
+              name="Pending HR Approval"
+              parent="menu_training_requests"
+              action="action_training_request_all"
+              sequence="30"
+              groups="hr_training_request.group_training_hr_approver"/>
+
+</odoo>
