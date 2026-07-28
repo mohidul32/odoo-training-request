@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Three logins covering the three roles. Password is the login itself so
+        the workflow can be reviewed end to end without creating anything by hand.
+    -->
+    <record id="user_training_employee" model="res.users">
+        <field name="name">Sarah Chen</field>
+        <field name="login">sarah</field>
+        <field name="password">sarah</field>
+        <field name="groups_id" eval="[(4, ref('hr_training_request.group_training_requester'))]"/>
+    </record>
+
+    <record id="user_training_manager" model="res.users">
+        <field name="name">James Patel</field>
+        <field name="login">james</field>
+        <field name="password">james</field>
+        <field name="groups_id" eval="[(4, ref('hr_training_request.group_training_manager_approver'))]"/>
+    </record>
+
+    <record id="user_training_hr" model="res.users">
+        <field name="name">Dana Okafor</field>
+        <field name="login">dana</field>
+        <field name="password">dana</field>
+        <field name="groups_id" eval="[(4, ref('hr_training_request.group_training_hr_approver')), (4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <record id="employee_training_manager" model="hr.employee">
+        <field name="name">James Patel</field>
+        <field name="user_id" ref="user_training_manager"/>
+        <field name="job_title">Engineering Manager</field>
+    </record>
+
+    <record id="employee_training_employee" model="hr.employee">
+        <field name="name">Sarah Chen</field>
+        <field name="user_id" ref="user_training_employee"/>
+        <field name="job_title">Software Engineer</field>
+        <field name="parent_id" ref="employee_training_manager"/>
+    </record>
+
+    <record id="employee_training_hr" model="hr.employee">
+        <field name="name">Dana Okafor</field>
+        <field name="user_id" ref="user_training_hr"/>
+        <field name="job_title">HR Officer</field>
+    </record>
+
+    <!-- One request per stage a reviewer needs to act on. -->
+    <record id="training_request_draft" model="hr.training.request">
+        <field name="employee_id" ref="employee_training_employee"/>
+        <field name="course_name">Advanced PostgreSQL Tuning</field>
+        <field name="training_provider">PGConf Academy</field>
+        <field name="start_date" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="end_date" eval="(DateTime.today() + relativedelta(days=32)).strftime('%Y-%m-%d')"/>
+        <field name="cost">320.0</field>
+        <field name="justification">Needed to take over database maintenance for the billing service.</field>
+        <field name="state">draft</field>
+    </record>
+
+    <record id="training_request_submitted" model="hr.training.request">
+        <field name="employee_id" ref="employee_training_employee"/>
+        <field name="course_name">AWS Solutions Architect</field>
+        <field name="training_provider">AWS Training</field>
+        <field name="start_date" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="end_date" eval="(DateTime.today() + relativedelta(days=17)).strftime('%Y-%m-%d')"/>
+        <field name="cost">450.0</field>
+        <field name="justification">Required for the upcoming cloud migration project.</field>
+        <field name="state">submitted</field>
+    </record>
+
+    <record id="training_request_manager_approved" model="hr.training.request">
+        <field name="employee_id" ref="employee_training_employee"/>
+        <field name="course_name">Certified Scrum Master</field>
+        <field name="training_provider">Scrum Alliance</field>
+        <field name="start_date" eval="(DateTime.today() + relativedelta(days=45)).strftime('%Y-%m-%d')"/>
+        <field name="end_date" eval="(DateTime.today() + relativedelta(days=46)).strftime('%Y-%m-%d')"/>
+        <field name="cost">700.0</field>
+        <field name="justification">Sarah will run the sprint ceremonies for the new squad.</field>
+        <field name="state">manager_approved</field>
+        <field name="hr_notes">Salary band eligible for training budget line B.</field>
+    </record>
+
+</odoo>
