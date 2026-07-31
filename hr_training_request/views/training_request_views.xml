@@ -47,7 +47,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Justification" name="justification">
+                        <page string="Description" name="description">
                             <field name="justification" readonly="state != 'draft'"
                                    placeholder="Why is this training needed?"/>
                         </page>
