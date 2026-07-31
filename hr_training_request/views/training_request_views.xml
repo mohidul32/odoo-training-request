@@ -51,10 +51,23 @@
                             <field name="justification" readonly="state != 'draft'"
                                    placeholder="Why is this training needed?"/>
                         </page>
-                        <page string="HR Notes" name="hr_notes"
-                              groups="hr_training_request.group_training_hr_approver">
+                        <!--
+                            The page is visible to everyone so the tab is present
+                            but locked, as the wireframes show. Only the field
+                            inside it is restricted, and by the ORM rather than
+                            by the view: hr_notes carries groups= on its own
+                            definition, so for anybody outside the group there is
+                            no value to render in the first place.
+                        -->
+                        <page string="HR Notes" name="hr_notes">
                             <field name="hr_notes"
-                                   placeholder="Internal notes, visible to HR Approvers only."/>
+                                   placeholder="Internal notes, visible to HR Approvers only."
+                                   groups="hr_training_request.group_training_hr_approver"/>
+                            <div class="text-muted"
+                                 groups="!hr_training_request.group_training_hr_approver">
+                                <i class="fa fa-lock me-1" title="Locked"/>
+                                These notes are restricted to Training HR Approvers.
+                            </div>
                         </page>
                     </notebook>
                 </sheet>

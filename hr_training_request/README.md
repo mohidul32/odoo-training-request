@@ -147,15 +147,16 @@ matches what the button actually opens.
 * **A Manager Approver may approve their own submitted request.** The spec
   allows "the employee's manager *or* someone in the Manager Approver group", so
   no self-approval check was added. In a real deployment I would add one.
-* **The HR notes tab is hidden, not shown-and-disabled.** The wireframe captions
-  describe the tab as "locked" for the Employee and Manager views, which could
-  mean a visible but greyed-out tab. I read it as hidden, because §2.4 says those
-  roles "cannot **see** or edit" it and the callout banner in the same wireframe
-  says "HR notes tab is not visible to employees or managers". The lock icon in
-  the mockup reads as a documentation device — it shows the reviewer where the
-  restricted tab sits. Hiding it is also the only reading that a field-level
-  `groups=` can enforce: once the ORM strips the field, there is nothing left to
-  render in a disabled tab.
+* **The HR notes tab is present but locked for Employees and Managers.** §4
+  describes the tab as "locked" in the Employee and Manager wireframes, while
+  §2.4 says those roles "cannot see or edit" the field. I read the two together
+  as: the tab exists, the *content* does not. So the notebook page is visible to
+  everyone and shows a "restricted to Training HR Approvers" line, while
+  `hr_notes` itself carries `groups=` on its **field definition**, so the ORM
+  strips it before it ever reaches the view. A requester's form arch contains
+  the page and no `hr_notes` field node at all, and `read(['hr_notes'])` over RPC
+  raises `AccessError`. Putting the restriction on the page instead of the field
+  would have produced the same screen while leaving the data readable over RPC.
 * **No request reference/sequence field.** The wireframes show `TR0001`, but no
   such field is listed in the model spec, so `course_name` is the record name.
 * **`mail.thread` was not added.** It is listed as a bonus, and the assignment
