@@ -1,5 +1,4 @@
-
- HR Training Request
+# HR Training Request
 
 Odoo module that lets employees request external training or certifications and
 routes each request through their manager and then through HR.
@@ -8,13 +7,14 @@ routes each request through their manager and then through HR.
 
 ## Installation
 
+Add the folder containing `hr_training_request` to your `addons_path`, then:
+
 ```bash
-# from the Odoo source folder
-./odoo-bin -c odoo.conf -d training_db -i hr_training_request --without-demo=False
+./odoo-bin -c odoo.conf -d training_db -i hr_training_request
 ```
 
-The module depends only on `hr`. The demo data creates three logins whose
-password equals their login:
+Demo data is loaded by default on a fresh database. The module depends only on
+`hr`, and the demo data creates three logins whose password equals their login:
 
 | Login   | Name        | Role                     |
 |---------|-------------|--------------------------|
@@ -73,9 +73,9 @@ which stays with HR.
 | Rule | Group | Domain |
 |------|-------|--------|
 | own requests | Requester | `[('employee_id.user_id', '=', user.id)]` |
-| own + direct reports | Manager Approver | `['|', ('employee_id.user_id','=',user.id), ('manager_id.user_id','=',user.id)]` |
+| own + direct reports | Manager Approver | `['\|', ('employee_id.user_id','=',user.id), ('manager_id.user_id','=',user.id)]` |
 | all requests | HR Approver | `[(1, '=', 1)]` |
-| multi-company | *global* | `['|', ('company_id','=',False), ('company_id','in',company_ids)]` |
+| multi-company | *global* | `['\|', ('company_id','=',False), ('company_id','in',company_ids)]` |
 
 The multi-company rule has no group, so it is AND-ed with all of the above and
 keeps even the HR Approver inside the companies they are allowed in.
