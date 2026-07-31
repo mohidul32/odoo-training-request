@@ -52,22 +52,15 @@
                                    placeholder="Why is this training needed?"/>
                         </page>
                         <!--
-                            The page is visible to everyone so the tab is present
-                            but locked, as the wireframes show. Only the field
-                            inside it is restricted, and by the ORM rather than
-                            by the view: hr_notes carries groups= on its own
-                            definition, so for anybody outside the group there is
-                            no value to render in the first place.
+                            Hidden, not disabled: §2.4 requires that Employees and
+                            Managers "cannot see or edit" these notes. The page
+                            groups= keeps the tab out of their notebook, and the
+                            field's own groups= keeps the data out of read().
                         -->
-                        <page string="HR Notes" name="hr_notes">
+                        <page string="HR Notes" name="hr_notes"
+                              groups="hr_training_request.group_training_hr_approver">
                             <field name="hr_notes"
-                                   placeholder="Internal notes, visible to HR Approvers only."
-                                   groups="hr_training_request.group_training_hr_approver"/>
-                            <div class="text-muted"
-                                 groups="!hr_training_request.group_training_hr_approver">
-                                <i class="fa fa-lock me-1" title="Locked"/>
-                                These notes are restricted to Training HR Approvers.
-                            </div>
+                                   placeholder="Internal notes, visible to HR Approvers only."/>
                         </page>
                     </notebook>
                 </sheet>
